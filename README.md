@@ -1,16 +1,110 @@
-# React + Vite
+# TaskFlow
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación web móvil para la gestión de tareas personales. Permite organizar actividades de trabajo, casa y negocios mediante una interfaz sencilla, intuitiva y adaptable a diferentes dispositivos.
 
-Currently, two official plugins are available:
+## Funcionalidades
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Resumen de tareas pendientes y completadas.
+- Registro de tareas con nombre, descripción y categoría.
+- Listado de tareas con filtros por estado y categoría.
+- Consulta de detalles de cada tarea.
+- Marcar tareas como completadas o pendientes.
+- Eliminación de tareas con confirmación.
+- Barra de progreso de actividades.
+- Almacenamiento local de información.
+- Diseño responsive para móviles y computadoras.
 
-## React Compiler
+## Tecnologías utilizadas
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- Vite
+- JavaScript
+- CSS
+- React Router
+- Lucide React
+- LocalStorage
 
-## Expanding the ESLint configuration
+## Estructura del proyecto
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```text
+taskflow/
+├── public/          # Recursos gráficos
+├── src/
+│   ├── components/  # Componentes reutilizables
+│   ├── hooks/       # Lógica y almacenamiento
+│   ├── pages/       # Pantallas de la aplicación
+│   ├── styles/      # Estilos CSS
+│   ├── App.jsx      # Configuración de rutas
+│   ├── index.css    # Estilos globales
+│   └── main.jsx     # Punto de entrada
+├── index.html
+├── package.json
+└── README.md
+```
+
+## Instalación y ejecución
+
+### Requisitos
+
+- Node.js compatible con Vite.
+- npm.
+- Git.
+
+### Clonar el repositorio
+
+```bash
+git clone https://github.com/Ruben-online/taskflow.git
+cd taskflow
+```
+
+### Instalar dependencias
+
+```bash
+npm ci
+```
+
+### Ejecutar en desarrollo
+
+```bash
+npm run dev
+```
+
+Abrir en el navegador:
+
+http://localhost:5173
+
+### Compilar para producción
+
+```bash
+npm run build
+```
+
+Los archivos compilados se generarán en la carpeta `dist`.
+
+### Probar la compilación
+
+```bash
+npm run preview
+```
+
+### Verificar el código
+
+```bash
+npm run lint
+```
+
+## Almacenamiento
+
+La aplicación utiliza LocalStorage para conservar las tareas en el navegador, incluso después de recargar o cerrar la página. No requiere un servidor backend ni una base de datos externa.
+
+Los datos se almacenan de manera independiente en cada navegador y dispositivo.
+
+## Repositorio
+
+https://github.com/Ruben-online/taskflow
+
+## Autor
+
+Estudiante: Rubén Fernando Espinoza Fernández - 25008248
+
+Proyecto académico de introducción al desarrollo de aplicaciones móviles
