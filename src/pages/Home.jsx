@@ -57,14 +57,6 @@ function Home({ tasks, stats }) {
             Organiza tus pendientes y alcanza tus objetivos.
           </p>
         </div>
-
-        <Link
-          to="/tareas/nueva"
-          className="home-primary-button"
-        >
-          <Plus size={20} />
-          Nueva tarea
-        </Link>
       </div>
 
       {/* Estadísticas */}
