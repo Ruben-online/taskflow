@@ -2,7 +2,6 @@ import { NavLink, Outlet } from 'react-router-dom'
 import {
   LayoutDashboard,
   ListTodo,
-  CheckCheck,
 } from 'lucide-react'
 
 import '../styles/layout.css'
@@ -25,12 +24,15 @@ function Layout() {
     <div className="app-layout">
       <aside className="sidebar">
         <div className="brand">
-          <div className="brand-icon">
-            <CheckCheck size={25} />
-          </div>
+          <img
+            src="/favicon.svg?v=3"
+            alt="Logotipo de TaskFlow"
+            className="brand-icon"
+          />
 
           <div>
             <span className="brand-name">TaskFlow</span>
+
             <span className="brand-caption">
               Gestión de tareas
             </span>
@@ -65,9 +67,11 @@ function Layout() {
       <div className="main-layout">
         <header className="mobile-header">
           <div className="brand">
-            <div className="brand-icon">
-              <CheckCheck size={24} />
-            </div>
+            <img
+              src="/favicon.svg?v=3"
+              alt="Logotipo de TaskFlow"
+              className="brand-icon"
+            />
 
             <span className="brand-name">TaskFlow</span>
           </div>
