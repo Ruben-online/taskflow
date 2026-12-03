@@ -2,7 +2,6 @@ import { NavLink, Outlet } from 'react-router-dom'
 import {
   LayoutDashboard,
   ListTodo,
-  PlusCircle,
   CheckCheck,
 } from 'lucide-react'
 
@@ -19,11 +18,6 @@ const navigation = [
     path: '/tareas',
     icon: ListTodo,
   },
-  {
-    name: 'Agregar',
-    path: '/tareas/nueva',
-    icon: PlusCircle,
-  },
 ]
 
 function Layout() {
@@ -37,16 +31,21 @@ function Layout() {
 
           <div>
             <span className="brand-name">TaskFlow</span>
-            <span className="brand-caption">Gestión de tareas</span>
+            <span className="brand-caption">
+              Gestión de tareas
+            </span>
           </div>
         </div>
 
-        <nav className="navigation" aria-label="Navegación principal">
+        <nav
+          className="navigation"
+          aria-label="Navegación principal"
+        >
           {navigation.map(({ name, path, icon: Icon }) => (
             <NavLink
               key={path}
               to={path}
-              end={path !== '/tareas'}
+              end={path === '/'}
               className={({ isActive }) =>
                 `navigation-link ${isActive ? 'active' : ''}`
               }
@@ -58,7 +57,7 @@ function Layout() {
         </nav>
 
         <div className="sidebar-footer">
-          <p>Organiza tus tareas,</p>
+          <p>Organiza tus tareas.</p>
           <p>Simplifica tu día.</p>
         </div>
       </aside>

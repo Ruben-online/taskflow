@@ -1,7 +1,5 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
 import {
-  ArrowLeft,
   Briefcase,
   House,
   Building2,
@@ -9,26 +7,16 @@ import {
   Save,
 } from 'lucide-react'
 
+import Modal from '../components/Modal'
 import '../styles/add-task.css'
 
 const categories = [
-  {
-    name: 'Trabajo',
-    icon: Briefcase,
-  },
-  {
-    name: 'Casa',
-    icon: House,
-  },
-  {
-    name: 'Negocios',
-    icon: Building2,
-  },
+  { name: 'Trabajo', icon: Briefcase },
+  { name: 'Casa', icon: House },
+  { name: 'Negocios', icon: Building2 },
 ]
 
-function AddTask({ addTask }) {
-  const navigate = useNavigate()
-
+function AddTask({ addTask, onClose }) {
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
   const [category, setCategory] = useState('')
@@ -64,44 +52,21 @@ function AddTask({ addTask }) {
       return
     }
 
-    addTask({
-      title,
-      description,
-      category,
-    })
-
-    navigate('/tareas')
+    addTask({ title, description, category })
+    onClose()
   }
 
   return (
-    <section className="add-task-page">
-      <Link to="/tareas" className="add-task-back">
-        <ArrowLeft size={18} />
-        Volver a mis tareas
-      </Link>
-
-      <div className="page-heading">
-        <h1>Nueva tarea</h1>
-
-        <p>
-          Agrega una nueva actividad y mantén tus pendientes
-          organizados.
-        </p>
-      </div>
-
+    <Modal
+      title="Nueva tarea"
+      onClose={onClose}
+      wide
+    >
       <form
-        className="task-form"
+        className="task-form task-form-modal"
         onSubmit={handleSubmit}
         noValidate
       >
-        <div className="task-form-heading">
-          <h2>Información de la tarea</h2>
-
-          <p>Completa los siguientes campos.</p>
-        </div>
-
-        {/* Nombre */}
-
         <div className="task-form-group">
           <label htmlFor="title">
             Nombre de la tarea
@@ -138,8 +103,6 @@ function AddTask({ addTask }) {
           </div>
         </div>
 
-        {/* Descripción */}
-
         <div className="task-form-group">
           <label htmlFor="description">
             Descripción
@@ -148,10 +111,10 @@ function AddTask({ addTask }) {
 
           <textarea
             id="description"
-            placeholder="Describe brevemente lo que necesitas hacer..."
+            placeholder="Describe lo que necesitas hacer..."
             value={description}
             maxLength={500}
-            rows={5}
+            rows={4}
             required
             aria-invalid={Boolean(errors.description)}
             className={errors.description ? 'input-error' : ''}
@@ -176,8 +139,6 @@ function AddTask({ addTask }) {
           </div>
         </div>
 
-        {/* Categoría */}
-
         <div className="task-form-group">
           <fieldset className="category-fieldset">
             <legend>
@@ -186,7 +147,7 @@ function AddTask({ addTask }) {
             </legend>
 
             <p className="category-description">
-              Selecciona la categoría que mejor corresponda.
+              Selecciona la categoría correspondiente.
             </p>
 
             <div className="category-options">
@@ -226,15 +187,14 @@ function AddTask({ addTask }) {
           </fieldset>
         </div>
 
-        {/* Acciones */}
-
         <div className="task-form-actions">
-          <Link
-            to="/tareas"
+          <button
+            type="button"
             className="task-cancel-button"
+            onClick={onClose}
           >
             Cancelar
-          </Link>
+          </button>
 
           <button
             type="submit"
@@ -245,7 +205,7 @@ function AddTask({ addTask }) {
           </button>
         </div>
       </form>
-    </section>
+    </Modal>
   )
 }
 

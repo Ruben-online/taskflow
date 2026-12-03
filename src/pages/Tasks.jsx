@@ -1,5 +1,10 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import {
+  Link,
+  useLocation,
+  useNavigate,
+} from 'react-router-dom'
+
 import {
   Check,
   Trash2,
@@ -12,7 +17,11 @@ import {
   ListTodo,
 } from 'lucide-react'
 
+import AddTask from './AddTask'
+import DeleteTaskModal from '../components/DeleteTaskModal'
+
 import '../styles/tasks.css'
+import '../styles/tasks-dialogs.css'
 
 const categoryIcons = {
   Trabajo: Briefcase,
@@ -20,9 +29,15 @@ const categoryIcons = {
   Negocios: Building2,
 }
 
-function Tasks({ tasks, toggleTask, deleteTask }) {
+function Tasks({ tasks, addTask, toggleTask, deleteTask }) {
+  const navigate = useNavigate()
+  const location = useLocation()
+
   const [statusFilter, setStatusFilter] = useState('all')
   const [categoryFilter, setCategoryFilter] = useState('all')
+  const [taskToDelete, setTaskToDelete] = useState(null)
+
+  const showAddModal = location.pathname === '/tareas/nueva'
 
   const pendingCount = tasks.filter(
     (task) => !task.completed
@@ -63,29 +78,42 @@ function Tasks({ tasks, toggleTask, deleteTask }) {
     return matchesStatus && matchesCategory
   })
 
-  function handleDelete(task) {
-    const confirmed = window.confirm(
-      `¿Deseas eliminar la tarea "${task.title}"?`
-    )
-
-    if (confirmed) {
-      deleteTask(task.id)
-    }
-  }
-
   function resetFilters() {
     setStatusFilter('all')
     setCategoryFilter('all')
   }
 
+  function closeAddModal() {
+    navigate('/tareas', { replace: true })
+  }
+
+  function handleAddTask(data) {
+    addTask(data)
+    resetFilters()
+  }
+
+  function handleDeleteTask(id) {
+    deleteTask(id)
+    setTaskToDelete(null)
+  }
+
   return (
     <section className="tasks-page">
-      <div className="page-heading">
-        <h1>Mis tareas</h1>
+      <div className="tasks-page-header">
+        <div className="page-heading">
+          <h1>Mis tareas</h1>
+          <p>Consulta y administra todas tus actividades.</p>
+        </div>
 
-        <p>
-          Consulta y administra todas tus actividades.
-        </p>
+        {tasks.length > 0 && (
+          <Link
+            to="/tareas/nueva"
+            className="tasks-primary-button"
+          >
+            <Plus size={19} />
+            Nueva tarea
+          </Link>
+        )}
       </div>
 
       {/* Filtros */}
@@ -134,7 +162,7 @@ function Tasks({ tasks, toggleTask, deleteTask }) {
         </div>
       </div>
 
-      {/* Cantidad de resultados */}
+      {/* Resultados */}
 
       <div className="tasks-results">
         <p>
@@ -217,7 +245,7 @@ function Tasks({ tasks, toggleTask, deleteTask }) {
                     className="task-delete-button"
                     aria-label={`Eliminar ${task.title}`}
                     title="Eliminar tarea"
-                    onClick={() => handleDelete(task)}
+                    onClick={() => setTaskToDelete(task)}
                   >
                     <Trash2 size={19} />
                   </button>
@@ -271,6 +299,25 @@ function Tasks({ tasks, toggleTask, deleteTask }) {
             </button>
           )}
         </div>
+      )}
+
+      {/* Modal de registro */}
+
+      {showAddModal && (
+        <AddTask
+          addTask={handleAddTask}
+          onClose={closeAddModal}
+        />
+      )}
+
+      {/* Modal de eliminación */}
+
+      {taskToDelete && (
+        <DeleteTaskModal
+          task={taskToDelete}
+          onClose={() => setTaskToDelete(null)}
+          onConfirm={handleDeleteTask}
+        />
       )}
     </section>
   )

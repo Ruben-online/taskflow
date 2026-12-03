@@ -8,7 +8,6 @@ import {
 import Layout from './components/Layout'
 import Home from './pages/Home'
 import Tasks from './pages/Tasks'
-import AddTask from './pages/AddTask'
 import TaskDetails from './pages/TaskDetails'
 
 import { useTasks } from './hooks/useTasks'
@@ -22,6 +21,15 @@ function App() {
     getTaskById,
     stats,
   } = useTasks()
+
+  const tasksPage = (
+    <Tasks
+      tasks={tasks}
+      addTask={addTask}
+      toggleTask={toggleTask}
+      deleteTask={deleteTask}
+    />
+  )
 
   return (
     <BrowserRouter>
@@ -39,20 +47,12 @@ function App() {
 
           <Route
             path="/tareas"
-            element={
-              <Tasks
-                tasks={tasks}
-                toggleTask={toggleTask}
-                deleteTask={deleteTask}
-              />
-            }
+            element={tasksPage}
           />
 
           <Route
             path="/tareas/nueva"
-            element={
-              <AddTask addTask={addTask} />
-            }
+            element={tasksPage}
           />
 
           <Route
