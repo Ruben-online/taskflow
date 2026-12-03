@@ -1,0 +1,333 @@
+/* Pantalla principal */
+
+.task-details-page {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.details-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.details-back:hover {
+  color: var(--color-primary);
+}
+
+/* Tarjeta principal */
+
+.details-card {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 32px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.details-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.details-category-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+/* Estado de la tarea */
+
+.details-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.details-status.pending {
+  background: #fff7ed;
+  color: #b45309;
+}
+
+.details-status.completed {
+  background: #ecfdf5;
+  color: #15803d;
+}
+
+/* Título */
+
+.details-eyebrow {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.details-title h2 {
+  font-size: 28px;
+  font-weight: 750;
+  line-height: 1.4;
+  letter-spacing: -0.5px;
+  overflow-wrap: anywhere;
+}
+
+/* Descripción */
+
+.details-description {
+  padding-top: 24px;
+  border-top: 1px solid var(--color-border);
+}
+
+.details-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 14px;
+  color: var(--color-text);
+}
+
+.details-section-heading svg {
+  color: var(--color-text-secondary);
+}
+
+.details-section-heading h3 {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.details-description > p {
+  padding: 18px;
+  border-radius: var(--radius-md);
+  background: var(--color-background);
+  color: var(--color-text-secondary);
+  font-size: 15px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Información adicional */
+
+.details-information-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.details-information-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.details-information-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: var(--color-background);
+  color: var(--color-text-secondary);
+}
+
+.details-information-item p {
+  margin-bottom: 5px;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.details-information-item strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* Acciones */
+
+.details-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 26px;
+  border-top: 1px solid var(--color-border);
+}
+
+.details-primary-button,
+.details-delete-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 13px 20px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 600;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+
+.details-primary-button {
+  border: 1px solid var(--color-primary);
+  background: var(--color-primary);
+  color: white;
+}
+
+.details-primary-button:hover {
+  background: var(--color-primary-hover);
+}
+
+.details-primary-button.restore-button {
+  border-color: var(--color-border);
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+.details-primary-button.restore-button:hover {
+  border-color: var(--color-primary);
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.details-delete-button {
+  border: 1px solid #fecaca;
+  background: white;
+  color: var(--color-danger);
+}
+
+.details-delete-button:hover {
+  background: #fef2f2;
+}
+
+/* Tarea no encontrada */
+
+.details-not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 55px 24px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.details-not-found-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 24px;
+  background: #fff7ed;
+  color: var(--color-warning);
+}
+
+.details-not-found h1 {
+  font-size: 23px;
+}
+
+.details-not-found p {
+  margin-bottom: 6px;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Diseño responsive */
+
+@media (max-width: 767px) {
+  .details-back {
+    margin-bottom: 20px;
+    font-size: 13px;
+  }
+
+  .details-card {
+    gap: 22px;
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  .details-category-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 15px;
+  }
+
+  .details-category-icon svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .details-status {
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+
+  .details-title h2 {
+    font-size: 23px;
+  }
+
+  .details-description {
+    padding-top: 20px;
+  }
+
+  .details-description > p {
+    padding: 14px;
+    font-size: 14px;
+  }
+
+  .details-information-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .details-information-item {
+    padding: 14px;
+  }
+
+  .details-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 10px;
+    padding-top: 20px;
+  }
+
+  .details-primary-button,
+  .details-delete-button {
+    width: 100%;
+    min-height: 48px;
+  }
+}
