@@ -1,9 +1,33 @@
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+} from 'react-router-dom'
+
+import Layout from './components/Layout'
+import Home from './pages/Home'
+import Tasks from './pages/Tasks'
+import AddTask from './pages/AddTask'
+import TaskDetails from './pages/TaskDetails'
+
 function App() {
   return (
-    <main className="app">
-      <h1>TaskFlow</h1>
-      <p>Organiza tus tareas, simplifica tu día.</p>
-    </main>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<Home />} />
+
+          <Route path="/tareas" element={<Tasks />} />
+
+          <Route path="/tareas/nueva" element={<AddTask />} />
+
+          <Route path="/tareas/:id" element={<TaskDetails />} />
+
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   )
 }
 
